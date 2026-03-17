@@ -1,0 +1,70 @@
+{
+  "site_name": "Greenbotz",
+  "condo_name": "testing",
+  "log_folder": "logs",
+  "log_filename": "fire_extinguisher.log",
+  "fire_extinguisher_monitor": {
+    "observe_duration_seconds": 10,
+    "verify_duration_seconds": 10,
+    "wait_seconds": 30,
+    "alert_cooldown_seconds": 10
+  },
+  "yolov8": {
+    "model": "best.pt",
+    "fire_extinguisher_class_name": "fire extinguisher",
+    "confidence": 0.4,
+    "imgsz": 320
+  },
+  "mqtt": {
+    "broker": "localhost",
+    "port": 1883,
+    "topics": {
+      "alert": "testing/fire_extinguisher/alert",
+      "device": "testing/fire_extinguisher/device",
+      "error": "SBEML/WH/FIREEXT/ERROR"
+    },
+    "username": "iladmin",
+    "password": "admin123"
+  },
+  "mqtt_heartbeat": {
+    "enabled": true,
+    "interval_seconds": 300,
+    "topic": "testing/fire_extinguisher/device",
+    "payload": {
+      "service": "fire-extinguisher-monitor"
+    }
+  },
+  "debug": {
+    "show_window": true
+  },
+  "processing": {
+    "process_every_n_frames": 10
+  },
+  "camera": {
+    "camera_in": {
+      "url": "rtsp://admin:Greenbotz@1211@172.16.1.51/cam/realmonitor?channel=1&subtype=0",
+      "motion_threshold": 3000,
+      "region": {
+        "status": true,
+        "region_in": [
+          [
+            643,
+            423
+          ],
+          [
+            896,
+            422
+          ],
+          [
+            1036,
+            718
+          ],
+          [
+            712,
+            746
+          ]
+        ]
+      }
+    }
+  }
+}
